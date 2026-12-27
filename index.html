@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leandro Frotas — Baixar o aplicativo e painel da empresa</title>
+<meta name="description" content="Leandro Frotas: baixe o aplicativo Android e acompanhe motoristas, corridas e limite de velocidade no painel da empresa.">
+<style>
+  :root{
+    --azul:#062a5e; --azul2:#0a3d85; --azul-claro:#e8f0fb;
+    --vermelho:#d81e26; --vermelho-escuro:#a8121a;
+    --texto:#16233a; --muted:#5b6b84; --borda:#d5dfef;
+    --verde:#12805c; --laranja:#c26a00; --fundo:#f2f6fc; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  a{color:var(--azul2)}
+  header{background:linear-gradient(160deg,var(--azul) 0%,var(--azul2) 70%,#0d4da8 100%);color:#fff;text-align:center;padding:28px 16px 30px;border-bottom:6px solid var(--vermelho)}
+  header img.logo{width:132px;height:132px;object-fit:contain;background:#fff;border-radius:24px;padding:8px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  header h1{margin:14px 0 2px;font-size:2.1rem;letter-spacing:.5px}
+  header p.sub{margin:0;font-size:1.05rem;opacity:.92}
+  header p.marca{margin:8px 0 0;font-size:.9rem;opacity:.8}
+  nav.topo{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  nav.topo a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.45)}
+  nav.topo a:hover{background:rgba(255,255,255,.28)}
+  main{max-width:1020px;margin:0 auto;padding:22px 14px 40px}
+  section.card{background:var(--card);border:1px solid var(--borda);border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(6,42,94,.06)}
+  h2{margin:0 0 6px;color:var(--azul);font-size:1.45rem}
+  h3{margin:20px 0 8px;color:var(--azul);font-size:1.1rem}
+  .muted{color:var(--muted)}
+  .btn{display:inline-block;border:0;cursor:pointer;text-decoration:none;font-weight:800;border-radius:14px;padding:16px 26px;font-size:1.12rem;text-align:center}
+  .btn-vermelho{background:var(--vermelho);color:#fff;box-shadow:0 6px 16px rgba(216,30,38,.35)}
+  .btn-vermelho:hover{background:var(--vermelho-escuro)}
+  .btn-azul{background:var(--azul2);color:#fff}
+  .btn-azul:hover{background:var(--azul)}
+  .btn-claro{background:var(--azul-claro);color:var(--azul);border:1px solid var(--borda)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .baixar{text-align:center;padding:10px 0 2px}
+  .baixar .btn{width:min(480px,100%);font-size:1.3rem;padding:20px 26px}
+  ol.passos{margin:10px 0;padding-left:24px}
+  ol.passos li{margin:8px 0}
+  .aviso{background:#fff7e6;border:1px solid #f0d9a0;border-radius:12px;padding:12px 14px;margin-top:14px}
+  .linha{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  .campo{flex:1 1 240px}
+  label{display:block;font-weight:700;margin-bottom:6px;color:var(--azul)}
+  input[type="text"],input[type="number"]{width:100%;padding:14px;font-size:1.1rem;border:2px solid var(--borda);border-radius:12px;background:#fff;color:var(--texto)}
+  input:focus{outline:3px solid rgba(10,61,133,.25);border-color:var(--azul2)}
+  .lembrar{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--muted);margin-top:10px}
+  .lembrar input{width:20px;height:20px}
+  .brokers{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--azul-claro);border:1px solid var(--borda);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem}
+  .dot{width:11px;height:11px;border-radius:50%;background:#9aa9bf;flex:none}
+  .dot.on{background:var(--verde)} .dot.tentando{background:var(--laranja)} .dot.erro{background:var(--vermelho)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0 4px}
+  .stat{background:var(--azul-claro);border:1px solid var(--borda);border-radius:14px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:1.9rem;color:var(--azul);line-height:1.1}
+  .stat span{font-size:.9rem;color:var(--muted);font-weight:700}
+  .stat.alerta b{color:var(--vermelho)}
+  .lista{display:grid;gap:10px;margin-top:10px}
+  .item{border:1px solid var(--borda);border-radius:14px;padding:14px;background:#fff}
+  .item .cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+  .item .nome{font-weight:800;font-size:1.08rem;color:var(--azul)}
+  .tag{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.85rem}
+  .tag.livre{background:#e2f4ec;color:var(--verde)}
+  .tag.ocupado{background:#fdf0dc;color:var(--laranja)}
+  .tag.off{background:#eef1f6;color:var(--muted)}
+  .tag.excesso{background:#fde3e4;color:var(--vermelho-escuro)}
+  .tag.corrida{background:var(--azul-claro);color:var(--azul)}
+  .item.excesso{border-color:var(--vermelho);background:#fff5f5}
+  .item.off{opacity:.65}
+  .detalhes{margin-top:6px;color:var(--muted);font-size:.96rem}
+  .detalhes b{color:var(--texto)}
+  .vazio{border:1.5px dashed var(--borda);border-radius:14px;padding:18px;text-align:center;color:var(--muted);margin-top:10px}
+  #mapa{width:100%;height:380px;display:block;background:#eaf2e4;border:1px solid var(--borda);border-radius:14px;cursor:pointer;touch-action:manipulation}
+  .legenda{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.92rem;color:var(--muted)}
+  .legenda i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  ul.historico{list-style:none;margin:10px 0 0;padding:0;max-height:320px;overflow:auto}
+  ul.historico li{padding:8px 10px;border-bottom:1px solid var(--borda);font-size:.96rem}
+  ul.historico li time{color:var(--muted);font-weight:700;margin-right:8px;white-space:nowrap}
+  ul.historico li.alerta{color:var(--vermelho-escuro);font-weight:700}
+  .erro-msg{background:#fde3e4;border:1px solid #f3b3b6;color:var(--vermelho-escuro);border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700}
+  .ok-msg{background:#e2f4ec;border:1px solid #a9dcc6;color:#0b5c41;border-radius:12px;padding:12px 14px;margin-top:14px;font-weight:700}
+  [hidden]{display:none!important}
+  footer{text-align:center;color:var(--muted);padding:6px 16px 34px;font-size:.95rem}
+  @media (max-width:560px){
+    header h1{font-size:1.7rem}
+    section.card{padding:16px}
+    #mapa{height:300px}
+    .btn{width:100%}
+    .baixar .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="logo-nova.png" alt="Logo Leandro Informática &amp; Consultoria">
+  <h1>Leandro Frotas</h1>
+  <p class="sub">Chame o carro da empresa mais perto de você</p>
+  <p class="marca">Leandro Informática &amp; Consultoria</p>
+  <nav class="topo">
+    <a href="#baixar">⬇ Baixar o aplicativo</a>
+    <a href="#painel">🖥 Painel da empresa</a>
+  </nav>
+</header>
+
+<main>
+  <section class="card" id="baixar">
+    <h2>Baixar o aplicativo (Android)</h2>
+    <p class="muted">O mesmo aplicativo serve para <b>quem pede o carro</b> e para o <b>motorista</b>.
+    Ao abrir pela primeira vez, informe o <b>código da empresa</b> que a empresa passou para você —
+    é ele que liga todo mundo na mesma frota. Não há pagamento no aplicativo.</p>
+    <div class="baixar">
+      <a class="btn btn-vermelho" href="leandro-frotas-android.apk" download>⬇ Baixar o Leandro Frotas</a>
+      <p class="muted">Arquivo <b>leandro-frotas-android.apk</b> — para celular Android.</p>
+    </div>
+    <h3>Como instalar</h3>
+    <ol class="passos">
+      <li>Toque no botão vermelho acima e aguarde o download terminar.</li>
+      <li>Abra o arquivo baixado (na barra de notificações ou na pasta <b>Downloads</b>).</li>
+      <li>Se o Android avisar que o aplicativo é de fora da loja, toque em <b>Permitir</b> /
+        <b>Instalar mesmo assim</b> — é normal para aplicativo instalado por arquivo.</li>
+      <li>Abra o <b>Leandro Frotas</b>, informe o <b>código da empresa</b> e escolha se você é
+        <b>passageiro</b> ou <b>motorista</b>.</li>
+      <li>Motorista: permita o acesso à <b>localização</b> e fique <b>online</b> para receber chamadas.
+        Passageiro: permita a localização para chamar o carro mais perto.</li>
+    </ol>
+    <div class="aviso"><b>Importante:</b> todo mundo da empresa precisa usar <b>o mesmo código</b>.
+    Quem estiver com código diferente não enxerga os carros nem recebe as chamadas.
+    Guarde o código como uma senha: é ele que protege os dados da frota.</div>
+  </section>
+
+  <section class="card" id="painel">
+    <h2>Painel da empresa</h2>
+    <p class="muted">Entre com o <b>código da empresa</b> para acompanhar os motoristas online,
+    as corridas em andamento, os alertas de velocidade e definir o limite de velocidade da frota.
+    Os dados viajam <b>criptografados</b> — só quem tem o código consegue ler.</p>
+
+    <div class="linha">
+      <div class="campo">
+        <label for="codigo">Código da empresa</label>
+        <input type="text" id="codigo" placeholder="Ex.: FROTA2026" autocomplete="off"
+               autocapitalize="characters" spellcheck="false">
+      </div>
+      <button class="btn btn-azul" id="btn-entrar" type="button">Entrar no painel</button>
+      <button class="btn btn-claro" id="btn-sair" type="button" hidden>Desconectar</button>
+    </div>
+    <label class="lembrar"><input type="checkbox" id="lembrar"> Lembrar o código neste aparelho</label>
+
+    <div id="msg" hidden></div>
+
+    <div class="brokers" id="brokers" hidden>
+      <span class="pill"><span class="dot" id="dot-emqx"></span>Servidor 1 (EMQX): <span id="st-emqx">—</span></span>
+      <span class="pill"><span class="dot" id="dot-hivemq"></span>Servidor 2 (HiveMQ): <span id="st-hivemq">—</span></span>
+    </div>
+
+    <div id="painel-corpo" hidden>
+      <div class="stats">
+        <div class="stat"><b id="stat-motoristas">0</b><span>motoristas online</span></div>
+        <div class="stat"><b id="stat-corridas">0</b><span>corridas em andamento</span></div>
+        <div class="stat alerta"><b id="stat-alertas">0</b><span>acima do limite</span></div>
+        <div class="stat"><b id="stat-limite">60</b><span>limite (km/h)</span></div>
+      </div>
+
+      <h3>Limite de velocidade da frota</h3>
+      <div class="linha">
+        <div class="campo" style="flex:0 1 200px">
+          <label for="limite">Limite em km/h</label>
+          <input type="number" id="limite" min="10" max="200" step="1" value="60">
+        </div>
+        <button class="btn btn-vermelho" id="btn-limite" type="button">Definir limite</button>
+      </div>
+      <p class="muted" id="limite-info">O limite vale para todos os motoristas da empresa.
+      Quem passar dele aparece em alerta aqui no painel.</p>
+
+      <h3>Mapa da frota</h3>
+      <canvas id="mapa" aria-label="Mapa esquemático com a posição dos motoristas e das chamadas"></canvas>
+      <div class="legenda">
+        <span><i style="background:#12805c"></i>Motorista livre</span>
+        <span><i style="background:#c26a00"></i>Motorista ocupado</span>
+        <span><i style="background:#d81e26"></i>Acima do limite</span>
+        <span><i style="background:#0a3d85"></i>Chamada / corrida</span>
+      </div>
+      <p class="muted">Mapa esquemático (posições relativas, sem ruas). Toque num ponto para ver os detalhes,
+      ou toque nas coordenadas de um motorista/corrida para abrir no OpenStreetMap.</p>
+      <div id="mapa-detalhe"></div>
+
+      <h3>Alertas de velocidade</h3>
+      <div id="alertas"></div>
+
+      <h3>Motoristas</h3>
+      <div id="motoristas"></div>
+
+      <h3>Corridas em andamento</h3>
+      <div id="corridas"></div>
+
+      <h3>Histórico desta sessão</h3>
+      <ul class="historico" id="historico"></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Leandro Frotas — Leandro Informática &amp; Consultoria<br>
+  Suporte no WhatsApp: <a href="https://wa.me/5521970542015" target="_blank" rel="noopener">(21) 97054-2015</a>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   Leandro Frotas — painel da empresa
+   Protocolo (o aplicativo Android usa exatamente o mesmo):
+   - Código normalizado: trim + maiúsculas.
+   - base = "leandrofrotas/v1/" + 32 primeiros hex de
+     SHA-256("leandrofrotas-topico:" + codigo). Assina base + "/#".
+   - Payload: "LF1." + base64(iv 12 bytes) + "." +
+     base64(ciphertext+tag) — AES-GCM 256, chave raw =
+     SHA-256("leandrofrotas-chave:" + codigo).
+   - Motorista: base+"/drivers/"+id (retained)
+     {"type":"driver","id","name","plate","online","lat","lon",
+      "speed","status":"livre|ocupado","callId","ts"}
+   - Corrida: base+"/calls/"+id (retained)
+     {"type":"call","id","userId","userName","lat","lon","status",
+      "driverId","driverName","plate","tried":[],"ts"}
+   - Config: base+"/config" (retained, QoS 1)
+     {"type":"config","speedLimit":60,"ts"}
+   Cliente MQTT 3.1.1 mínimo em JS puro sobre WebSocket seguro,
+   sem nenhuma biblioteca ou CDN externa.
+   ============================================================ */
+
+var BROKERS = [
+  { id: "emqx",   nome: "EMQX",   url: "wss://broker.emqx.io:8084/mqtt" },
+  { id: "hivemq", nome: "HiveMQ", url: "wss://broker.hivemq.com:8884/mqtt" }
+];
+var ONLINE_MS = 60000;          /* motorista válido: ts há menos de 60 s */
+var DEDUPE_MS = 60000;          /* janela p/ descartar repetido dos 2 brokers */
+
+/* ---------- utilidades ---------- */
+function normalizarCodigo(c) { return String(c == null ? "" : c).trim().toUpperCase(); }
+function bytesParaHex(buf) {
+  var b = new Uint8Array(buf), s = "";
+  for (var i = 0; i < b.length; i++) s += b[i].toString(16).padStart(2, "0");
+  return s;
+}
+function bytesParaBase64(bytes) {
+  var s = "", CH = 0x8000;
+  for (var i = 0; i < bytes.length; i += CH)
+    s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+function base64ParaBytes(b64) {
+  var s = atob(b64), b = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  return b;
+}
+function aleatorioHex(n) {
+  var b = new Uint8Array(n);
+  (globalThis.crypto || {}).getRandomValues ? crypto.getRandomValues(b)
+    : b.forEach(function (_, i) { b[i] = Math.floor(Math.random() * 256); });
+  return bytesParaHex(b.buffer);
+}
+
+/* ---------- criptografia do protocolo ---------- */
+async function sha256(texto) {
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+}
+async function topicoBase(codigo) {
+  var hex = bytesParaHex(await sha256("leandrofrotas-topico:" + codigo));
+  return "leandrofrotas/v1/" + hex.slice(0, 32);
+}
+async function chaveDoCodigo(codigo) {
+  var raw = await sha256("leandrofrotas-chave:" + codigo);
+  return crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false,
+    ["encrypt", "decrypt"]);
+}
+async function criptografar(chave, objeto) {
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var claro = new TextEncoder().encode(JSON.stringify(objeto));
+  var cifrado = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, chave, claro);
+  return "LF1." + bytesParaBase64(iv) + "." +
+         bytesParaBase64(new Uint8Array(cifrado));
+}
+async function descriptografar(chave, texto) {
+  var p = String(texto).split(".");
+  if (p.length !== 3 || p[0] !== "LF1") throw new Error("formato desconhecido");
+  var iv = base64ParaBytes(p[1]), dados = base64ParaBytes(p[2]);
+  var claro = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, chave, dados);
+  return JSON.parse(new TextDecoder().decode(claro));
+}
+
+/* ---------- MQTT 3.1.1 mínimo ---------- */
+function codificarRestante(n) {
+  var out = [];
+  do { var b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 0x80; out.push(b); }
+  while (n > 0);
+  return out;
+}
+function campoTexto(texto) {
+  var b = new TextEncoder().encode(texto);
+  return [Math.floor(b.length / 256), b.length % 256].concat(Array.from(b));
+}
+function montarPacote(tipoEFlags, corpo) {
+  var cab = [tipoEFlags].concat(codificarRestante(corpo.length));
+  var out = new Uint8Array(cab.length + corpo.length);
+  out.set(cab, 0); out.set(corpo, cab.length);
+  return out;
+}
+function pacoteConnect(clientId) {
+  var corpo = campoTexto("MQTT").concat([4, 0x02, 0, 60])  /* nível 4, sessão limpa, keepalive 60 s */
+    .concat(campoTexto(clientId));
+  return montarPacote(0x10, corpo);
+}
+function pacoteSubscribe(packetId, filtro, qos) {
+  var corpo = [Math.floor(packetId / 256), packetId % 256]
+    .concat(campoTexto(filtro)).concat([qos]);
+  return montarPacote(0x82, corpo);
+}
+function pacotePublish(topico, payloadTexto, qos, retained, packetId) {
+  var corpo = campoTexto(topico);
+  if (qos > 0) corpo = corpo.concat([Math.floor(packetId / 256), packetId % 256]);
+  corpo = corpo.concat(Array.from(new TextEncoder().encode(payloadTexto)));
+  return montarPacote(0x30 | (qos << 1) | (retained ? 1 : 0), corpo);
+}
+function pacotePuback(packetId) {
+  return montarPacote(0x40, [Math.floor(packetId / 256), packetId % 256]);
+}
+var PACOTE_PINGREQ = new Uint8Array([0xC0, 0x00]);
+var PACOTE_DISCONNECT = new Uint8Array([0xE0, 0x00]);
+
+/* Extrai pacotes completos de um buffer (aceita fragmentado/coalescido).
+   Retorna { pacotes: [{tipo, flags, corpo}], resto: Uint8Array }. */
+function extrairPacotes(buffer) {
+  var pacotes = [], pos = 0;
+  while (buffer.length - pos >= 2) {
+    var restante = 0, mult = 1, i = pos + 1, completo = false;
+    while (i < buffer.length && i <= pos + 4) {
+      var b = buffer[i++];
+      restante += (b & 0x7F) * mult; mult *= 128;
+      if (!(b & 0x80)) { completo = true; break; }
+    }
+    if (!completo) break;                       /* cabeçalho ainda incompleto */
+    if (buffer.length - i < restante) break;    /* corpo ainda incompleto */
+    pacotes.push({ tipo: buffer[pos] >> 4, flags: buffer[pos] & 0x0F,
+                   corpo: buffer.slice(i, i + restante) });
+    pos = i + restante;
+  }
+  return { pacotes: pacotes, resto: buffer.slice(pos) };
+}
+function lerPublish(pacote) {
+  var c = pacote.corpo, qos = (pacote.flags >> 1) & 0x03;
+  var tamTopico = c[0] * 256 + c[1];
+  var topico = new TextDecoder().decode(c.slice(2, 2 + tamTopico));
+  var pos = 2 + tamTopico, packetId = null;
+  if (qos > 0) { packetId = c[pos] * 256 + c[pos + 1]; pos += 2; }
+  return { topico: topico, qos: qos, retained: !!(pacote.flags & 1),
+           packetId: packetId, payload: new TextDecoder().decode(c.slice(pos)) };
+}
+
+/* Conexão com um broker: conecta, assina, reconecta com espera crescente. */
+function ConexaoBroker(def, base, aoMensagem, aoStatus) {
+  this.def = def; this.base = base;
+  this.aoMensagem = aoMensagem; this.aoStatus = aoStatus;
+  this.ws = null; this.buffer = new Uint8Array(0);
+  this.conectado = false; this.querConectar = false;
+  this.packetId = 1; this.espera = 2000; this.timers = [];
+  this.pendentes = [];   /* payloads de config aguardando este broker */
+}
+ConexaoBroker.prototype.proximoId = function () {
+  this.packetId = (this.packetId % 65535) + 1; return this.packetId;
+};
+ConexaoBroker.prototype.enviar = function (bytes) {
+  if (this.ws && this.ws.readyState === 1) this.ws.send(bytes);
+};
+ConexaoBroker.prototype.status = function (estado, texto) {
+  this.aoStatus(this.def.id, estado, texto);
+};
+ConexaoBroker.prototype.conectar = function () {
+  var self = this;
+  this.querConectar = true;
+  this.status("tentando", "conectando…");
+  var ws;
+  try { ws = new WebSocket(this.def.url, ["mqtt"]); }
+  catch (e) { this.agendarReconexao(); return; }
+  this.ws = ws; ws.binaryType = "arraybuffer";
+  this.buffer = new Uint8Array(0);
+  ws.onopen = function () {
+    self.enviar(pacoteConnect("lf-painel-" + self.def.id + "-" + aleatorioHex(6)));
+  };
+  ws.onmessage = function (ev) {
+    var dados = new Uint8Array(ev.data);
+    var junto = new Uint8Array(self.buffer.length + dados.length);
+    junto.set(self.buffer, 0); junto.set(dados, self.buffer.length);
+    var r = extrairPacotes(junto);
+    self.buffer = r.resto;
+    r.pacotes.forEach(function (p) { self.tratar(p); });
+  };
+  ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  ws.onclose = function () {
+    var estava = self.conectado;
+    self.conectado = false; self.pararPing();
+    if (self.querConectar) {
+      self.status("erro", estava ? "caiu, reconectando…" : "sem conexão, tentando de novo…");
+      self.agendarReconexao();
+    } else self.status("off", "desconectado");
+  };
+};
+ConexaoBroker.prototype.tratar = function (p) {
+  if (p.tipo === 2) {                                   /* CONNACK */
+    if (p.corpo[1] === 0) {
+      this.conectado = true; this.espera = 2000;
+      this.status("on", "conectado");
+      this.enviar(pacoteSubscribe(this.proximoId(), this.base + "/#", 1));
+      this.iniciarPing();
+      var fila = this.pendentes; this.pendentes = [];
+      var self = this;
+      fila.forEach(function (item) { self.publicar(item.topico, item.payload); });
+    } else {
+      this.status("erro", "recusado pelo servidor (código " + p.corpo[1] + ")");
+      try { this.ws.close(); } catch (e) {}
+    }
+  } else if (p.tipo === 3) {                            /* PUBLISH */
+    var m = lerPublish(p);
+    if (m.qos === 1 && m.packetId) this.enviar(pacotePuback(m.packetId));
+    this.aoMensagem(m.topico, m.payload, this.def.id);
+  }
+  /* PUBACK (4), SUBACK (9) e PINGRESP (13): nada a fazer */
+};
+ConexaoBroker.prototype.publicar = function (topico, payload) {
+  if (this.conectado) {
+    this.enviar(pacotePublish(topico, payload, 1, true, this.proximoId()));
+    return true;
+  }
+  this.pendentes.push({ topico: topico, payload: payload });
+  return false;
+};
+ConexaoBroker.prototype.iniciarPing = function () {
+  var self = this; this.pararPing();
+  this.timers.push(setInterval(function () { self.enviar(PACOTE_PINGREQ); }, 30000));
+};
+ConexaoBroker.prototype.pararPing = function () {
+  this.timers.forEach(clearInterval); this.timers = [];
+};
+ConexaoBroker.prototype.agendarReconexao = function () {
+  var self = this;
+  var espera = this.espera + Math.floor(Math.random() * 1000);
+  this.espera = Math.min(this.espera * 2, 30000);
+  setTimeout(function () { if (self.querConectar) self.conectar(); }, espera);
+};
+ConexaoBroker.prototype.desconectar = function () {
+  this.querConectar = false; this.pararPing();
+  if (this.ws) {
+    try { this.enviar(PACOTE_DISCONNECT); this.ws.close(); } catch (e) {}
+    this.ws = null;
+  }
+  this.conectado = false;
+  this.status("off", "desconectado");
+};
+
+/* ---------- painel (só no navegador) ---------- */
+if (typeof document !== "undefined") (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var STATUS_CORRIDA = {
+    procurando: "Procurando carro", chamando: "Chamando motorista",
+    aceita: "Aceita", a_caminho: "Motorista a caminho", chegou: "Motorista chegou",
+    em_corrida: "Em corrida", finalizada: "Finalizada", cancelada: "Cancelada",
+    sem_carro: "Sem carro disponível"
+  };
+  var ATIVAS = ["procurando", "chamando", "aceita", "a_caminho", "chegou", "em_corrida"];
+
+  var estado = null;
+  function novoEstado(codigo, base, chave) {
+    return { codigo: codigo, base: base, chave: chave, conexoes: [],
+      motoristas: new Map(), corridas: new Map(),
+      limite: 60, limiteTs: 0, vistos: new Map(), alertando: new Set(),
+      historico: [], selecionado: null };
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function hora(ts) {
+    return new Date(ts).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  }
+  function idade(ts) {
+    var s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+    if (s < 5) return "agora";
+    if (s < 60) return "há " + s + " s";
+    var m = Math.round(s / 60);
+    return "há " + m + (m === 1 ? " min" : " min");
+  }
+  function temLocal(o) {
+    return o && isFinite(o.lat) && isFinite(o.lon) && (o.lat !== 0 || o.lon !== 0);
+  }
+  function linkMapa(o) {
+    var lat = Number(o.lat).toFixed(6), lon = Number(o.lon).toFixed(6);
+    return '<a href="https://www.openstreetmap.org/?mlat=' + lat + "&mlon=" + lon +
+      "#map=16/" + lat + "/" + lon + '" target="_blank" rel="noopener">' +
+      lat + ", " + lon + " (abrir no mapa)</a>";
+  }
+  function motoristaValido(m) {
+    return m && m.online === true && (Date.now() - m.ts) < ONLINE_MS;
+  }
+  function emExcesso(m) {
+    return motoristaValido(m) && isFinite(m.speed) && m.speed > estado.limite;
+  }
+  function registrar(texto, alerta) {
+    estado.historico.unshift({ ts: Date.now(), texto: texto, alerta: !!alerta });
+    if (estado.historico.length > 200) estado.historico.length = 200;
+  }
+  function mensagem(texto, tipo) {
+    var el = $("msg");
+    el.hidden = !texto;
+    el.className = tipo === "erro" ? "erro-msg" : "ok-msg";
+    el.textContent = texto || "";
+  }
+  function statusBroker(id, estadoBroker, texto) {
+    var dot = $("dot-" + id), st = $("st-" + id);
+    if (!dot || !st) return;
+    dot.className = "dot" + (estadoBroker === "on" ? " on" :
+      estadoBroker === "tentando" ? " tentando" : estadoBroker === "erro" ? " erro" : "");
+    st.textContent = texto;
+  }
+
+  /* ----- recebimento ----- */
+  async function aoMensagem(topico, payload) {
+    if (!estado || topico.indexOf(estado.base + "/") !== 0) return;
+    var obj;
+    try { obj = await descriptografar(estado.chave, payload); }
+    catch (e) { return; }  /* não é da nossa frota / código diferente: ignora */
+    if (!obj || typeof obj !== "object" || !isFinite(obj.ts)) return;
+
+    /* Deduplica o mesmo tópico+ts vindo dos dois brokers. */
+    var chaveDedupe = topico + "|" + obj.ts, agora = Date.now();
+    if (estado.vistos.has(chaveDedupe)) return;
+    estado.vistos.set(chaveDedupe, agora);
+    if (estado.vistos.size > 4000)
+      estado.vistos.forEach(function (t, k) { if (agora - t > DEDUPE_MS) estado.vistos.delete(k); });
+
+    if (obj.type === "driver" && obj.id) {
+      var ant = estado.motoristas.get(obj.id);
+      if (ant && obj.ts < ant.ts) return;               /* chegou atrasado do outro broker */
+      estado.motoristas.set(obj.id, obj);
+      var nome = obj.name || obj.id;
+      if (!ant && obj.online) registrar("Motorista " + nome + (obj.plate ? " (" + obj.plate + ")" : "") + " entrou online.");
+      else if (ant && ant.online && !obj.online) registrar("Motorista " + nome + " saiu (offline).");
+      else if (ant && obj.online && ant.status !== obj.status)
+        registrar("Motorista " + nome + " agora está " + (obj.status === "ocupado" ? "ocupado" : "livre") + ".");
+      checarAlerta(obj);
+    } else if (obj.type === "call" && obj.id) {
+      var antC = estado.corridas.get(obj.id);
+      if (antC && obj.ts < antC.ts) return;
+      estado.corridas.set(obj.id, obj);
+      if (!antC || antC.status !== obj.status) {
+        registrar("Corrida de " + (obj.userName || "passageiro") + ": " +
+          (STATUS_CORRIDA[obj.status] || obj.status) +
+          (obj.driverName ? " — motorista " + obj.driverName : "") + ".");
+      }
+    } else if (obj.type === "config" && isFinite(obj.speedLimit)) {
+      if (obj.ts < estado.limiteTs) return;
+      var mudou = obj.speedLimit !== estado.limite;
+      estado.limite = obj.speedLimit; estado.limiteTs = obj.ts;
+      $("limite").value = obj.speedLimit;
+      if (mudou) {
+        registrar("Limite de velocidade definido em " + obj.speedLimit + " km/h.");
+        estado.motoristas.forEach(checarAlerta);
+      }
+    }
+    render();
+  }
+  function checarAlerta(m) {
+    if (emExcesso(m) && !estado.alertando.has(m.id)) {
+      estado.alertando.add(m.id);
+      registrar("⚠ " + (m.name || m.id) + (m.plate ? " (" + m.plate + ")" : "") +
+        " a " + Math.round(m.speed) + " km/h — acima do limite de " + estado.limite + " km/h.", true);
+    } else if (!emExcesso(m)) estado.alertando.delete(m.id);
+  }
+
+  /* ----- desenho das listas ----- */
+  function render() {
+    if (!estado) return;
+    var agora = Date.now();
+    var motoristas = Array.from(estado.motoristas.values()).sort(function (a, b) {
+      var va = motoristaValido(a) ? 0 : 1, vb = motoristaValido(b) ? 0 : 1;
+      return va - vb || String(a.name || a.id).localeCompare(String(b.name || b.id), "pt-BR");
+    });
+    var online = motoristas.filter(motoristaValido);
+    var excessos = online.filter(emExcesso);
+    var corridas = Array.from(estado.corridas.values())
+      .filter(function (c) { return ATIVAS.indexOf(c.status) >= 0; })
+      .sort(function (a, b) { return b.ts - a.ts; });
+
+    $("stat-motoristas").textContent = online.length;
+    $("stat-corridas").textContent = corridas.length;
+    $("stat-alertas").textContent = excessos.length;
+    $("stat-limite").textContent = estado.limite;
+
+    $("alertas").innerHTML = excessos.length ? '<div class="lista">' + excessos.map(function (m) {
+      return '<div class="item excesso"><div class="cab"><span class="nome">⚠ ' + esc(m.name || m.id) +
+        (m.plate ? " — " + esc(m.plate) : "") + '</span><span class="tag excesso">' +
+        Math.round(m.speed) + " km/h (limite " + estado.limite + ")</span></div>" +
+        '<div class="detalhes">Atualizado ' + idade(m.ts) +
+        (temLocal(m) ? " · " + linkMapa(m) : "") + "</div></div>";
+    }).join("") + "</div>"
+      : '<div class="vazio">Nenhum motorista acima do limite agora. 👍</div>';
+
+    $("motoristas").innerHTML = motoristas.length ? '<div class="lista">' + motoristas.map(function (m) {
+      var valido = motoristaValido(m), excesso = emExcesso(m);
+      var tag = !valido ? '<span class="tag off">' + (m.online ? "sem sinal" : "offline") + "</span>"
+        : excesso ? '<span class="tag excesso">acima do limite</span>'
+        : m.status === "ocupado" ? '<span class="tag ocupado">ocupado</span>'
+        : '<span class="tag livre">livre</span>';
+      return '<div class="item' + (excesso ? " excesso" : valido ? "" : " off") + '">' +
+        '<div class="cab"><span class="nome">' + esc(m.name || m.id) +
+        (m.plate ? " — " + esc(m.plate) : "") + "</span>" + tag + "</div>" +
+        '<div class="detalhes">Velocidade: <b>' +
+        (isFinite(m.speed) ? Math.round(m.speed) + " km/h" : "—") + "</b> · atualizado " +
+        idade(m.ts) + (temLocal(m) ? " · " + linkMapa(m) : " · sem localização") + "</div></div>";
+    }).join("") + "</div>"
+      : '<div class="vazio">Nenhum motorista apareceu ainda. Peça para o motorista abrir o aplicativo, ' +
+        "entrar com o mesmo código da empresa e ficar online.</div>";
+
+    $("corridas").innerHTML = corridas.length ? '<div class="lista">' + corridas.map(function (c) {
+      return '<div class="item"><div class="cab"><span class="nome">' +
+        esc(c.userName || "Passageiro") + '</span><span class="tag corrida">' +
+        esc(STATUS_CORRIDA[c.status] || c.status) + "</span></div>" +
+        '<div class="detalhes">' +
+        (c.driverName ? "Motorista: <b>" + esc(c.driverName) + "</b>" +
+          (c.plate ? " (" + esc(c.plate) + ")" : "") + " · " : "Aguardando motorista · ") +
+        "atualizado " + idade(c.ts) +
+        (temLocal(c) ? " · chamada em " + linkMapa(c) : "") + "</div></div>";
+    }).join("") + "</div>"
+      : '<div class="vazio">Nenhuma corrida em andamento agora.</div>';
+
+    $("historico").innerHTML = estado.historico.length
+      ? estado.historico.map(function (h) {
+          return '<li' + (h.alerta ? ' class="alerta"' : "") + "><time>" + hora(h.ts) +
+            "</time>" + esc(h.texto) + "</li>";
+        }).join("")
+      : '<li class="muted">Nada por aqui ainda nesta sessão.</li>';
+
+    desenharMapa(online, corridas);
+    void agora;
+  }
+
+  /* ----- mapa esquemático em canvas (sem dependência externa) ----- */
+  var pontosMapa = [];
+  function desenharMapa(online, corridas) {
+    var canvas = $("mapa"), ctx = canvas.getContext("2d");
+    var largura = canvas.clientWidth, altura = canvas.clientHeight;
+    if (!largura || !altura) return;
+    var dpr = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(largura * dpr)) {
+      canvas.width = Math.round(largura * dpr);
+      canvas.height = Math.round(altura * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, largura, altura);
+    ctx.fillStyle = "#eaf2e4"; ctx.fillRect(0, 0, largura, altura);
+    ctx.strokeStyle = "rgba(10,61,133,.12)"; ctx.lineWidth = 1;
+    for (var gx = 0; gx < largura; gx += 44) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, altura); ctx.stroke(); }
+    for (var gy = 0; gy < altura; gy += 44) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(largura, gy); ctx.stroke(); }
+    ctx.fillStyle = "#062a5e"; ctx.font = "bold 14px system-ui, sans-serif";
+    ctx.fillText("N ↑", largura - 42, 22);
+
+    var itens = [];
+    online.filter(temLocal).forEach(function (m) {
+      itens.push({ tipo: "motorista", obj: m, lat: +m.lat, lon: +m.lon,
+        rotulo: (m.name || m.id) + (m.plate ? " " + m.plate : ""),
+        cor: emExcesso(m) ? "#d81e26" : m.status === "ocupado" ? "#c26a00" : "#12805c" });
+    });
+    corridas.filter(temLocal).forEach(function (c) {
+      itens.push({ tipo: "corrida", obj: c, lat: +c.lat, lon: +c.lon,
+        rotulo: c.userName || "Chamada", cor: "#0a3d85" });
+    });
+    pontosMapa = [];
+    if (!itens.length) {
+      ctx.fillStyle = "#5b6b84"; ctx.font = "16px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("Sem posições para mostrar ainda.", largura / 2, altura / 2 - 8);
+      ctx.font = "14px system-ui, sans-serif";
+      ctx.fillText("Motoristas online e chamadas aparecem aqui.", largura / 2, altura / 2 + 18);
+      ctx.textAlign = "left";
+      return;
+    }
+    var latMin = Math.min.apply(null, itens.map(function (i) { return i.lat; }));
+    var latMax = Math.max.apply(null, itens.map(function (i) { return i.lat; }));
+    var lonMin = Math.min.apply(null, itens.map(function (i) { return i.lon; }));
+    var lonMax = Math.max.apply(null, itens.map(function (i) { return i.lon; }));
+    var latMeio = (latMin + latMax) / 2;
+    var cosLat = Math.max(0.2, Math.cos(latMeio * Math.PI / 180));
+    var spanLat = Math.max(latMax - latMin, 0.01);
+    var spanLon = Math.max((lonMax - lonMin) * cosLat, 0.01);
+    var margem = 46;
+    var escala = Math.min((largura - margem * 2) / spanLon, (altura - margem * 2) / spanLat);
+    function projetar(lat, lon) {
+      return {
+        x: largura / 2 + ((lon - (lonMin + lonMax) / 2) * cosLat) * escala,
+        y: altura / 2 - (lat - latMeio) * escala
+      };
+    }
+    itens.forEach(function (item) {
+      var p = projetar(item.lat, item.lon);
+      pontosMapa.push({ x: p.x, y: p.y, item: item });
+      ctx.beginPath();
+      if (item.tipo === "corrida") {
+        ctx.rect(p.x - 9, p.y - 9, 18, 18);
+      } else {
+        ctx.arc(p.x, p.y, 11, 0, Math.PI * 2);
+      }
+      ctx.fillStyle = item.cor; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = "#ffffff"; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(item.tipo === "corrida" ? "☎" : "🚗", p.x, p.y + 4);
+      ctx.fillStyle = "#16233a"; ctx.font = "bold 13px system-ui, sans-serif";
+      ctx.fillText(item.rotulo, p.x, p.y - 18);
+      ctx.textAlign = "left";
+    });
+  }
+  $("mapa").addEventListener("click", function (ev) {
+    var r = $("mapa").getBoundingClientRect();
+    var x = ev.clientX - r.left, y = ev.clientY - r.top, melhor = null, dist = 1e9;
+    pontosMapa.forEach(function (p) {
+      var d = Math.hypot(p.x - x, p.y - y);
+      if (d < dist) { dist = d; melhor = p; }
+    });
+    var caixa = $("mapa-detalhe");
+    if (!melhor || dist > 34) { caixa.innerHTML = ""; return; }
+    var o = melhor.item.obj;
+    if (melhor.item.tipo === "motorista") {
+      caixa.innerHTML = '<div class="item"><span class="nome">' + esc(o.name || o.id) +
+        (o.plate ? " — " + esc(o.plate) : "") + '</span><div class="detalhes">' +
+        (o.status === "ocupado" ? "Ocupado" : "Livre") + " · " +
+        (isFinite(o.speed) ? Math.round(o.speed) + " km/h" : "velocidade —") +
+        " · atualizado " + idade(o.ts) + " · " + linkMapa(o) + "</div></div>";
+    } else {
+      caixa.innerHTML = '<div class="item"><span class="nome">Chamada de ' +
+        esc(o.userName || "passageiro") + '</span><div class="detalhes">' +
+        esc(STATUS_CORRIDA[o.status] || o.status) +
+        (o.driverName ? " · motorista " + esc(o.driverName) : "") +
+        " · atualizado " + idade(o.ts) + " · " + linkMapa(o) + "</div></div>";
+    }
+  });
+  window.addEventListener("resize", render);
+
+  /* ----- entrar / sair / limite ----- */
+  async function entrar() {
+    var codigo = normalizarCodigo($("codigo").value);
+    $("codigo").value = codigo;
+    if (codigo.length < 4) {
+      mensagem("Informe o código da empresa (pelo menos 4 caracteres). Use o mesmo código do aplicativo.", "erro");
+      return;
+    }
+    if (!window.crypto || !crypto.subtle) {
+      mensagem("Este navegador não liberou a criptografia aqui. Abra a página pelo endereço seguro (https) da empresa.", "erro");
+      return;
+    }
+    mensagem("");
+    $("btn-entrar").disabled = true;
+    try {
+      var base = await topicoBase(codigo);
+      var chave = await chaveDoCodigo(codigo);
+      if (estado) estado.conexoes.forEach(function (c) { c.desconectar(); });
+      estado = novoEstado(codigo, base, chave);
+      registrar("Painel aberto para a empresa (código " + codigo + "). Conectando nos servidores…");
+      $("brokers").hidden = false;
+      $("painel-corpo").hidden = false;
+      $("btn-sair").hidden = false;
+      estado.conexoes = BROKERS.map(function (def) {
+        var c = new ConexaoBroker(def, base, aoMensagem, statusBroker);
+        c.conectar();
+        return c;
+      });
+      if ($("lembrar").checked) {
+        try { localStorage.setItem("leandrofrotas-codigo", codigo); } catch (e) {}
+      } else {
+        try { localStorage.removeItem("leandrofrotas-codigo"); } catch (e) {}
+      }
+      render();
+      $("painel").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      mensagem("Não consegui abrir o painel: " + e.message, "erro");
+    } finally {
+      $("btn-entrar").disabled = false;
+    }
+  }
+  function sair() {
+    if (estado) {
+      estado.conexoes.forEach(function (c) { c.desconectar(); });
+      registrar("Painel desconectado.");
+      render();
+    }
+    $("btn-sair").hidden = true;
+    mensagem("Desconectado. Os dados acima são da última sessão; entre de novo para atualizar.", "ok");
+  }
+  async function definirLimite() {
+    if (!estado) { mensagem("Entre no painel primeiro.", "erro"); return; }
+    var limite = Math.round(Number($("limite").value));
+    if (!isFinite(limite) || limite < 10 || limite > 200) {
+      mensagem("Informe um limite entre 10 e 200 km/h.", "erro");
+      return;
+    }
+    var config = { type: "config", speedLimit: limite, ts: Date.now() };
+    var payload = await criptografar(estado.chave, config);
+    var enviados = 0;
+    estado.conexoes.forEach(function (c) {
+      if (c.publicar(estado.base + "/config", payload)) enviados++;
+    });
+    estado.limite = limite; estado.limiteTs = config.ts;
+    registrar("Limite de velocidade definido em " + limite + " km/h pelo painel.");
+    estado.motoristas.forEach(checarAlerta);
+    render();
+    mensagem(enviados === estado.conexoes.length
+      ? "Limite de " + limite + " km/h enviado para a frota. ✔"
+      : "Limite de " + limite + " km/h guardado: será enviado assim que o servidor reconectar.", "ok");
+  }
+
+  $("btn-entrar").addEventListener("click", entrar);
+  $("btn-sair").addEventListener("click", sair);
+  $("btn-limite").addEventListener("click", definirLimite);
+  $("codigo").addEventListener("keydown", function (ev) { if (ev.key === "Enter") entrar(); });
+  $("limite").addEventListener("keydown", function (ev) { if (ev.key === "Enter") definirLimite(); });
+  try {
+    var guardado = localStorage.getItem("leandrofrotas-codigo");
+    if (guardado) { $("codigo").value = guardado; $("lembrar").checked = true; }
+  } catch (e) {}
+  setInterval(render, 5000);   /* expira "sem sinal", atualiza idades e o mapa */
+})();
+
+/* Exporta a lógica pura para teste em Node (no navegador é ignorado). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { normalizarCodigo, topicoBase, chaveDoCodigo, criptografar,
+    descriptografar, codificarRestante, pacoteConnect, pacoteSubscribe,
+    pacotePublish, pacotePuback, extrairPacotes, lerPublish, BROKERS };
+}
+</script>
+</body>
+</html>
